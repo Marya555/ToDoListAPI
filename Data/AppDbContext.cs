@@ -9,10 +9,9 @@ namespace ToDoList.Data
         {
         }
 
-        // Passo 1 foi criar as entidades (Models/Entities/Usuario.cs e Models/Entities/Tarefa.cs)
-        // Passo 2 é criar o DbContext (este arquivo) e registrar as entidades como DbSet
-        public DbSet<Tarefa> Tarefas { get; set; }
         public DbSet<Usuario> Usuarios { get; set; }
+        public DbSet<Tarefa> Tarefas { get; set; }
+
 
         public DbSet<Comentario> Comentarios { get; set; }
 
@@ -21,7 +20,6 @@ namespace ToDoList.Data
             base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<Tarefa>()
                 .HasOne(t => t.Usuario)
-                .WithMany(u => u.Tarefas)
                 .HasForeignKey(t => t.UsuarioId)
                 .OnDelete(DeleteBehavior.Cascade);
 

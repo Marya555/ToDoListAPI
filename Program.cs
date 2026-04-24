@@ -3,16 +3,19 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using System.Text;
+using System;
 using ToDoList.Data;
 using ToDoList.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Instalar o pacote Scalar.AspNetCore
 builder.Services.AddControllers();
+
+// Substitui o SwaggerGen pelo suporte nativo a OpenAPI do .NET 10
 builder.Services.AddOpenApi();
 
+// CORS (Configuração de aula)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("DevCors", policy =>
@@ -21,8 +24,9 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
+
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Autenticação JWT
 builder.Services.AddAuthentication(options =>
@@ -50,6 +54,7 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<TarefaService>();
 builder.Services.AddScoped<ComentarioService>();
 
+// Customização da resposta de validação (Data Annotations)
 builder.Services.Configure<ApiBehaviorOptions>(options =>
 {
     options.InvalidModelStateResponseFactory = context =>
@@ -71,9 +76,11 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 
 var app = builder.Build();
 
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
     app.MapScalarApiReference(options =>
     {
         options.WithTitle("API Aula 01 - .NET 10")

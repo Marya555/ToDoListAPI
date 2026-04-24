@@ -1,4 +1,3 @@
-@ToDoList_HostAddress = http://localhost:5217
 
 GET {{ToDoList_HostAddress}}/weatherforecast/
 Accept: application/json
